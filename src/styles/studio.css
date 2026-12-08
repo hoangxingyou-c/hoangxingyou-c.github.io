@@ -1,0 +1,523 @@
+/* ---------- ?v=studio: an editorial index of the work ----------
+   Everything is scoped to .page[data-v='studio'], so no other version changes.
+   Sources for each choice are named beside it:
+     Taste = taste-skill references (layout-v4.md, system.md, motion.md)
+     Emil  = emilkowalski skills (emil-design-eng, animate)
+   Contrast of every --st colour pair is checked by scripts/contrast.mjs. */
+
+.page[data-v='studio'] {
+  /* Colour: one warm near-black ink, a 90 to 95% neutral interface, one accent (Taste system.md, Colour). */
+  --st-bg: light-dark(#f6f4ef, #121212);
+  --st-bg-2: light-dark(#edeae3, #1b1a19);
+  --st-ink: light-dark(#1b1916, #ece9e3);
+  --st-ink-2: light-dark(#57524a, #a8a299);
+  --st-accent: light-dark(#1757b8, #86b9f5);
+  --st-on-accent: light-dark(#f6f4ef, #121212);
+  /* Hairlines at 12 to 15% of the ink (Taste system.md, Colour). */
+  --st-rule: light-dark(rgb(27 25 22 / 0.13), rgb(236 233 227 / 0.14));
+  --st-rule-strong: light-dark(rgb(27 25 22 / 0.3), rgb(236 233 227 / 0.3));
+
+  /* Type: a display face plus a text face with fixed jobs, both already bundled (Taste layout-v4.md 5).
+     Sizes are the 1440/390 pairs from layout-v4.md 5, interpolated between 390 and 1440 px. */
+  --st-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --st-text: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --st-t-h1: clamp(38px, 25.4px + 3.24vw, 72px);
+  --st-t-h2: clamp(30px, 23.3px + 1.714vw, 48px);
+  --st-t-h3: clamp(24px, 22.5px + 0.38vw, 28px);
+  --st-t-stat: clamp(28px, 24.3px + 0.95vw, 38px);
+  --st-t-lead: clamp(18px, 17.26px + 0.19vw, 20px);
+  --st-t-body: 16px;
+  --st-t-small: 14px;
+  --st-t-label: 13px;
+
+  /* Spacing: the 4 to 128 scale (Taste system.md, Base). */
+  --st-1: 4px;
+  --st-2: 8px;
+  --st-3: 12px;
+  --st-4: 16px;
+  --st-5: 24px;
+  --st-6: 32px;
+  --st-7: 48px;
+  --st-8: 64px;
+  --st-9: 96px;
+  --st-10: 128px;
+  /* Rhythm (Taste system.md, Rhythm tokens): header, section top and bottom, side gutter. */
+  --st-nav: 72px;
+  --st-padt: 120px;
+  --st-padb: 72px;
+  --st-gut: 80px;
+  --st-max: 1200px;
+  --st-radius: 8px;
+
+  /* Motion: Emil's curves and durations (emil-design-eng, animate step 5). */
+  --st-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --st-press: 140ms;
+  --st-hover: 150ms;
+  --st-enter: 420ms;
+
+  background: var(--st-bg);
+  color: var(--st-ink);
+  font-family: var(--st-text);
+  font-size: var(--st-t-body);
+  line-height: 1.6;
+}
+@media (max-width: 1023px) {
+  .page[data-v='studio'] {
+    --st-gut: 48px;
+  }
+}
+@media (max-width: 639px) {
+  .page[data-v='studio'] {
+    --st-nav: 56px;
+    --st-padt: 96px;
+    --st-padb: 48px;
+    --st-gut: 24px;
+  }
+}
+/* The ground behind the page when the browser overscrolls. */
+body:has(.page[data-v='studio']) {
+  background: var(--st-bg);
+}
+:root:has(.page[data-v='studio']) {
+  scroll-padding-top: var(--st-nav, 72px);
+}
+
+/* One wrap for header, sections and footer: equal left and right edges (Taste layout-v4.md 4). */
+.page[data-v='studio'] .st-wrap,
+.page[data-v='studio'] .top .wrap {
+  width: min(100% - 2 * var(--st-gut), var(--st-max));
+  max-width: none;
+  margin-inline: auto;
+  padding: 0;
+}
+
+/* ---------- header (the shared component, restyled here only) ---------- */
+.page[data-v='studio'] .top .wrap {
+  height: var(--st-nav);
+}
+.page[data-v='studio'] .top[data-solid='true'] {
+  background: color-mix(in srgb, var(--st-bg) 88%, transparent);
+  box-shadow: 0 1px 0 var(--st-rule);
+}
+.page[data-v='studio'] .brand {
+  font: 400 1.2rem/1 var(--st-display);
+  letter-spacing: -0.01em;
+  color: var(--st-ink);
+}
+.page[data-v='studio'] .top nav a {
+  color: var(--st-ink-2);
+  transition: color var(--st-hover) ease;
+}
+.page[data-v='studio'] .top nav a:hover {
+  color: var(--st-ink);
+}
+.page[data-v='studio'] .theme {
+  width: 44px;
+  height: 44px;
+  border-color: var(--st-rule-strong);
+  color: var(--st-ink);
+  transition: transform var(--st-press) var(--st-ease-out), border-color var(--st-hover) ease;
+}
+.page[data-v='studio'] .btn.small {
+  min-height: 44px;
+  border-radius: var(--st-radius);
+  border-color: var(--st-rule-strong);
+  color: var(--st-ink);
+  transition: transform var(--st-press) var(--st-ease-out), background-color var(--st-hover) ease, color var(--st-hover) ease;
+}
+.page[data-v='studio'] .btn.small:hover {
+  background: var(--st-ink);
+  color: var(--st-bg);
+}
+.page[data-v='studio'] :focus-visible {
+  outline-color: var(--st-accent);
+}
+
+/* ---------- shared text pieces ---------- */
+.studio h1,
+.studio h2,
+.studio h3,
+.studio h4 {
+  margin: 0;
+  font-family: var(--st-display);
+  font-weight: 400; /* headlines at 400, size and tight tracking carry them (Taste layout-v4.md 5) */
+  color: var(--st-ink);
+  text-wrap: balance;
+}
+.studio h2 {
+  font-size: var(--st-t-h2);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+/* Labels: 13px at 500 in sentence case, never tracked capitals (Taste system.md, Type). */
+.studio .st-label,
+.studio .st-kicker,
+.studio .st-group-title,
+.studio .st-status {
+  font: 500 var(--st-t-label) / 1.3 var(--st-text);
+  letter-spacing: 0;
+  color: var(--st-ink-2);
+}
+.studio .st-sub {
+  font-size: var(--st-t-lead);
+  line-height: 1.5;
+  color: var(--st-ink);
+  max-width: 36ch;
+  text-wrap: balance;
+}
+.studio .st-text {
+  max-width: 62ch; /* lines at most 62 characters (Taste system.md, Type) */
+  color: var(--st-ink-2);
+}
+
+/* ---------- first screen: name, one sentence, one action ---------- */
+.st-hero {
+  min-height: 100svh;
+  display: flex;
+  padding-top: calc(var(--st-nav) + var(--st-7));
+  padding-bottom: var(--st-8);
+}
+.st-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--st-5);
+  align-items: end;
+  align-self: center; /* the block sits in the middle of the first screen, no dead band above it */
+}
+.st-hero-copy {
+  grid-column: 1 / span 7;
+  display: grid;
+  gap: var(--st-5);
+  justify-items: start;
+}
+.st-hero h1 {
+  font-size: var(--st-t-h1);
+  line-height: 1;
+  letter-spacing: -0.035em; /* tight tracking at 40px and up (Taste layout-v4.md 5) */
+  font-variation-settings: 'opsz' 144;
+  margin-top: calc(-1 * var(--st-3));
+}
+.st-fact {
+  font-size: var(--st-t-small);
+  color: var(--st-ink-2);
+}
+.st-proofs {
+  grid-column: 9 / span 4;
+  display: grid;
+  gap: var(--st-5);
+}
+.st-proofs div {
+  padding-top: var(--st-4);
+  border-top: 1px solid var(--st-rule);
+}
+.st-proofs dt {
+  font: 400 var(--st-t-stat) / 1.1 var(--st-display);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.st-proofs dd {
+  margin: var(--st-2) 0 0;
+  font-size: var(--st-t-small);
+  line-height: 1.5;
+  color: var(--st-ink-2);
+}
+
+/* The one filled button: the main action, in the accent (Taste system.md, Radius and buttons). */
+.st-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--st-2);
+  min-height: 48px;
+  padding: 0 var(--st-5);
+  border-radius: var(--st-radius);
+  background: var(--st-accent);
+  color: var(--st-on-accent);
+  font: 500 var(--st-t-body) / 1 var(--st-text);
+  text-decoration: none;
+  /* Press 100 to 160 ms with a strong ease-out; colour with plain ease (Emil animate 5). */
+  transition: transform var(--st-press) var(--st-ease-out), background-color var(--st-hover) ease;
+}
+.st-btn:hover {
+  background: color-mix(in srgb, var(--st-accent) 86%, var(--st-ink)); /* the fill steps 14% toward the ink (Taste motion.md) */
+  text-decoration: none;
+}
+.st-arrow {
+  flex: none;
+  transition: transform var(--st-hover) var(--st-ease-out);
+}
+
+/* ---------- the work ---------- */
+.st-section {
+  padding-top: var(--st-padt);
+  padding-bottom: var(--st-padb);
+}
+.st-head {
+  display: grid;
+  gap: var(--st-4);
+  margin-bottom: var(--st-7); /* heading to content 48px, 32 on a phone (Taste system.md, Base) */
+}
+.st-lede {
+  font-size: var(--st-t-lead);
+  line-height: 1.5;
+  color: var(--st-ink-2);
+  max-width: 48ch;
+}
+.st-group + .st-group {
+  margin-top: var(--st-9);
+}
+.st-group-title {
+  padding-bottom: var(--st-3);
+  border-bottom: 1px solid var(--st-rule-strong);
+}
+.st-project {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--st-5);
+  row-gap: var(--st-3);
+  padding: var(--st-6) 0;
+  border-bottom: 1px solid var(--st-rule);
+}
+.st-no {
+  grid-column: 1;
+  padding-top: 0.45em;
+  font: 400 var(--st-t-small) / 1 var(--st-text);
+  font-variant-numeric: tabular-nums;
+  color: var(--st-ink-2);
+  transition: color var(--st-hover) ease;
+}
+.st-title {
+  grid-column: 2 / span 4;
+  display: grid;
+  gap: var(--st-2);
+  align-content: start;
+}
+.st-title h4 {
+  overflow-wrap: break-word;
+  font-size: var(--st-t-h3);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.st-body {
+  grid-column: 7 / span 6; /* one split line for the whole page, at column 7 (Taste layout-v4.md 4) */
+  display: grid;
+  gap: var(--st-4);
+  align-content: start;
+}
+.st-line {
+  font-size: var(--st-t-lead);
+  line-height: 1.5;
+  max-width: 44ch;
+}
+.st-tools {
+  font-size: var(--st-t-small);
+  line-height: 1.55;
+  color: var(--st-ink-2);
+}
+.st-tools .st-label {
+  margin-right: var(--st-2);
+  color: var(--st-ink);
+}
+.st-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--st-2) var(--st-5);
+}
+.st-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px; /* tap targets 44px outside running text (Taste checklist) */
+  color: var(--st-accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--st-hover) ease;
+}
+.st-link:hover {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+}
+
+/* ---------- contact and footer ---------- */
+.st-contact {
+  background: var(--st-bg-2);
+  padding-bottom: var(--st-9);
+}
+.st-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--st-5);
+  row-gap: var(--st-6);
+}
+.st-contact-grid h2 {
+  grid-column: 1 / span 5;
+}
+.st-contact-body {
+  grid-column: 7 / span 6;
+  display: grid;
+  gap: var(--st-5);
+}
+.studio .st-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--st-3);
+  margin: var(--st-2) 0 0;
+  padding: 0;
+}
+.studio .st-contact-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--st-4);
+  border: 1px solid var(--st-rule-strong);
+  border-radius: var(--st-radius);
+  color: var(--st-ink);
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: transform var(--st-press) var(--st-ease-out), border-color var(--st-hover) ease, background-color var(--st-hover) ease;
+}
+.studio .st-contact-links a:hover {
+  border-color: var(--st-ink);
+  background: var(--st-bg);
+}
+.st-foot {
+  background: var(--st-bg-2);
+  border-top: 1px solid var(--st-rule);
+  padding: var(--st-6) 0 var(--st-7);
+  font-size: var(--st-t-small);
+  color: var(--st-ink-2);
+}
+
+/* ---------- motion ----------
+   Hover moves only for a fine pointer (Emil emil-design-eng, Touch device hover states). */
+@media (hover: hover) and (pointer: fine) {
+  .st-btn:hover .st-arrow,
+  .st-link:hover .st-arrow {
+    transform: translateX(2px);
+  }
+  .st-project:hover .st-no {
+    color: var(--st-accent);
+  }
+}
+/* Press feedback: scale 0.97, never lower than 0.95 (Emil emil-design-eng, Buttons must feel responsive). */
+.st-btn:active,
+.studio .st-contact-links a:active,
+.page[data-v='studio'] .btn.small:active {
+  transform: scale(0.97);
+  transition-duration: 90ms; /* the press snaps; the release eases back over --st-press (Emil review-animations 9) */
+}
+.page[data-v='studio'] .theme:active {
+  transform: scale(0.95);
+  transition-duration: 90ms;
+}
+
+/* The first screen enters once on load: opacity and an 8px rise, strong ease-out, short non-uniform stagger
+   (Emil animate RECIPES, Stagger a group entrance; 30 to 80 ms between items). Nothing reveals on scroll
+   (Taste SKILL.md 6, Never). */
+@media (prefers-reduced-motion: no-preference) {
+  .st-enter {
+    animation: st-rise var(--st-enter) var(--st-ease-out) both;
+  }
+  .st-hero-copy > .st-enter:nth-child(2) {
+    animation-delay: 40ms;
+  }
+  .st-hero-copy > .st-enter:nth-child(3) {
+    animation-delay: 90ms;
+  }
+  .st-hero-copy > .st-enter:nth-child(4) {
+    animation-delay: 130ms;
+  }
+  .st-hero-copy > .st-enter:nth-child(5) {
+    animation-delay: 160ms;
+  }
+  .st-proofs.st-enter {
+    animation-delay: 220ms;
+  }
+}
+@keyframes st-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+/* Reduced motion: everything rests (the brief asks for all motion off; Taste motion.md: nothing stays hidden). */
+@media (prefers-reduced-motion: reduce) {
+  .page[data-v='studio'] *,
+  .page[data-v='studio'] *::before,
+  .page[data-v='studio'] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .page[data-v='studio'] :active {
+    transform: none !important;
+  }
+}
+
+/* ---------- widths ---------- */
+@media (max-width: 1023px) {
+  .st-hero-copy {
+    grid-column: 1 / -1;
+  }
+  .st-proofs {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: var(--st-8);
+  }
+  .st-title {
+    grid-column: 2 / span 11;
+  }
+  .st-body {
+    grid-column: 2 / span 11;
+  }
+  .st-contact-grid h2,
+  .st-contact-body {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 639px) {
+  .st-hero {
+    padding-top: calc(var(--st-nav) + 40px);
+    padding-bottom: var(--st-7);
+  }
+  .st-hero-grid {
+    align-items: start;
+    align-content: start;
+    align-self: start;
+  }
+  .st-hero-copy {
+    gap: var(--st-4);
+  }
+  .st-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .st-hero-copy > p:last-child {
+    width: 100%;
+  }
+  .st-proofs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--st-4);
+    margin-top: var(--st-7);
+  }
+  .st-head {
+    margin-bottom: var(--st-6);
+  }
+  .st-group + .st-group {
+    margin-top: var(--st-8);
+  }
+  .st-project {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--st-5) 0;
+  }
+  .st-no,
+  .st-title,
+  .st-body {
+    grid-column: 1;
+  }
+  .st-no {
+    padding-top: 0;
+  }
+}

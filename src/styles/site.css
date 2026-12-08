@@ -1,0 +1,986 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  color: var(--ink);
+  background: var(--sky-2);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ol,
+ul {
+  list-style: none;
+}
+a {
+  color: var(--water);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--water);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+svg {
+  display: block;
+}
+svg text {
+  font-family: var(--sans);
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 30;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--sky-1);
+  border-radius: 6px;
+}
+.skip:focus {
+  top: 12px;
+}
+
+/* ---------- the page is one tall sky ---------- */
+.page {
+  --hero-h: 100svh;
+  position: relative;
+  overflow-x: clip;
+  background: linear-gradient(
+    to bottom,
+    var(--sky-1) 0,
+    var(--sky-1) var(--hero-h),
+    var(--sky-2) calc(var(--hero-h) + 900px),
+    var(--sky-3) 55%,
+    var(--sky-4) 86%,
+    var(--dusk) 100%
+  );
+}
+.wrap {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--pad);
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ---------- header ---------- */
+.top {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  transition: background-color 0.25s, box-shadow 0.25s;
+}
+.top[data-solid='true'] {
+  background: color-mix(in srgb, var(--sky-2) 86%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 var(--rule-soft);
+}
+.top .wrap {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 64px;
+  padding-left: var(--pad);
+  max-width: calc(var(--max) + 0px);
+}
+.brand {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+  margin-right: auto;
+}
+.top nav ul {
+  display: flex;
+  gap: 26px;
+}
+.top nav a {
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  text-decoration: none;
+  padding: 8px 0;
+}
+.top nav a:hover {
+  color: var(--ink);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font: 500 0.95rem/1 var(--sans);
+  color: var(--ink);
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.btn:hover {
+  background: var(--ink);
+  color: var(--sky-1);
+}
+.btn.solid {
+  background: var(--ink);
+  color: var(--sky-1);
+}
+.btn.solid:hover {
+  background: var(--water);
+  border-color: var(--water);
+}
+.btn.small {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 0.88rem;
+}
+.theme {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.theme:hover {
+  border-color: var(--ink);
+}
+@media (max-width: 759px) {
+  .top nav {
+    display: none;
+  }
+  .top .wrap {
+    gap: 10px;
+    height: 56px;
+  }
+}
+
+/* ---------- hero ---------- */
+.hero {
+  --scene-h: clamp(200px, 36svh, 380px);
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    to bottom,
+    var(--sky-top) 0,
+    var(--dawn) calc(100% - var(--scene-h) * 0.72),
+    var(--sky-1) 100%
+  );
+}
+.hero .wrap {
+  width: 100%;
+  padding-top: clamp(84px, 11.5svh, 124px);
+  padding-bottom: calc(var(--scene-h) * 0.72 + 12px);
+  position: relative;
+  z-index: 2;
+}
+.hero h1 {
+  font: 400 0.78rem/1.4 var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.hero h1 b {
+  font-weight: 400;
+  color: var(--ink);
+}
+.display {
+  margin-top: 18px;
+  font-family: var(--serif);
+  font-weight: 430;
+  font-size: clamp(2.45rem, 5.3vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.display span {
+  display: block;
+}
+.display span + span {
+  color: var(--water);
+}
+.lede {
+  margin-top: 22px;
+  max-width: 60ch;
+  font-size: 1.14rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.proofs {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 36px;
+  max-width: 940px;
+}
+.proofs li {
+  border-top: 1px solid var(--ink);
+  padding-top: 12px;
+}
+.proofs strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 520;
+  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.proofs span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.93rem;
+  line-height: 1.42;
+  color: var(--ink-2);
+}
+.actions {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.scene {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--scene-h);
+  z-index: 1;
+  pointer-events: none;
+}
+.scene svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.sun {
+  transform: translate3d(0, calc(var(--hp, 0) * -46px), 0);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-river {
+    stroke-dasharray: 1;
+    animation: river-in 2.2s 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  @keyframes river-in {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+@media (max-width: 759px) {
+  .proofs {
+    grid-template-columns: 1fr;
+    gap: 16px 0;
+  }
+  .lede {
+    font-size: 1.04rem;
+  }
+}
+@media (min-width: 760px) and (max-height: 760px) {
+  .proofs span {
+    font-size: 0.88rem;
+  }
+  .lede {
+    margin-top: 18px;
+  }
+  .proofs,
+  .actions {
+    margin-top: 22px;
+  }
+}
+
+/* ---------- the river line ---------- */
+.river {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+.river .bed {
+  fill: none;
+  stroke: var(--water-bed);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.river .water {
+  fill: none;
+  stroke: var(--water);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.river .station circle {
+  fill: var(--water);
+}
+.river .station .halo {
+  fill: none;
+  stroke: var(--water);
+  stroke-opacity: 0.3;
+}
+.river .station text {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  fill: var(--ink-3);
+}
+.river .boat {
+  fill: var(--sun);
+  stroke: var(--sky-1);
+  stroke-width: 2;
+}
+
+/* ---------- sections ---------- */
+main > section {
+  position: relative;
+  z-index: 2;
+}
+.section {
+  padding-block: clamp(84px, 12vw, 168px) 0;
+}
+.section-head h2 {
+  margin-top: 14px;
+  font-family: var(--serif);
+  font-weight: 440;
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.section-head p {
+  margin-top: 18px;
+  max-width: 54ch;
+  font-size: 1.14rem;
+  color: var(--ink-2);
+}
+
+/* ---------- stories ---------- */
+.story {
+  margin-top: clamp(72px, 9vw, 128px);
+}
+.story-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 20px 56px;
+  align-items: end;
+}
+.story h3 {
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-weight: 460;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.outcome {
+  border-left: 2px solid var(--water);
+  padding-left: 20px;
+}
+.outcome strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 520;
+  font-size: clamp(2rem, 3.9vw, 3.3rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+.outcome span {
+  display: block;
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.fig {
+  margin-top: 40px;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--rule);
+}
+.fig figcaption {
+  margin-top: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.93rem;
+  color: var(--ink-2);
+  padding-right: max(0px, calc(100% - 78ch));
+}
+.story-body {
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: 24px 64px;
+}
+.story-body .prose p + p {
+  margin-top: 1em;
+}
+.story-body .prose {
+  max-width: 66ch;
+}
+.aside {
+  margin-top: 1.2em;
+  padding-left: 16px;
+  border-left: 2px solid var(--sun);
+  color: var(--ink-2);
+}
+.stack {
+  align-self: start;
+}
+.stack ul {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.stack li {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--ink-2);
+}
+@media (max-width: 899px) {
+  .story-head,
+  .story-body {
+    grid-template-columns: 1fr;
+  }
+  .fig {
+    margin-top: 28px;
+  }
+}
+
+/* ---------- figures (all drawn in real pixels) ---------- */
+.fig-canvas {
+  width: 100%;
+}
+.f-line {
+  fill: none;
+  stroke: var(--water);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.f-thin {
+  fill: none;
+  stroke: var(--water);
+  stroke-width: 0.7;
+  stroke-opacity: 0.75;
+}
+.f-bed {
+  fill: none;
+  stroke: var(--water-bed);
+  stroke-linecap: round;
+}
+.f-dash {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.25;
+  stroke-dasharray: 2 5;
+  stroke-linecap: round;
+}
+.f-rule {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.f-node {
+  fill: var(--sky-2);
+  stroke: var(--water);
+  stroke-width: 2.25;
+}
+.f-dot {
+  fill: var(--water);
+}
+.f-sun {
+  fill: var(--sun);
+}
+.f-fill {
+  fill: var(--water);
+  fill-opacity: 0.16;
+}
+.f-arrow {
+  fill: var(--ink-3);
+}
+.t-k {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: var(--ink-3);
+}
+.t-n {
+  font-size: 15px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+.t-s {
+  font-size: 13.5px;
+  fill: var(--ink-2);
+}
+.t-big {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 520;
+  letter-spacing: -0.02em;
+  fill: var(--ink);
+}
+.strata-1 {
+  fill: var(--ink);
+  fill-opacity: 0.05;
+}
+.strata-2 {
+  fill: var(--ink);
+  fill-opacity: 0.09;
+}
+.strata-3 {
+  fill: var(--ink);
+  fill-opacity: 0.13;
+}
+.strata-4 {
+  fill: var(--ink);
+  fill-opacity: 0.18;
+}
+
+/* Lines draw themselves the first time a figure comes into view. With reduced motion they are simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  .draws .f-line,
+  .draws .f-thin {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.5s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  .draws .f-thin {
+    transition-duration: 1.9s;
+  }
+  .draws .f-late {
+    opacity: 0;
+    transition: opacity 0.6s 0.9s;
+  }
+  .draws.seen .f-line,
+  .draws.seen .f-thin {
+    stroke-dashoffset: 0;
+  }
+  .draws.seen .f-late {
+    opacity: 1;
+  }
+}
+
+/* ---------- how I work ---------- */
+.principles {
+  margin-top: clamp(40px, 6vw, 72px);
+  border-top: 1px solid var(--ink);
+}
+.principles li {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 8px 40px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.principles .num {
+  padding-top: 0.5em;
+}
+.principles h3 {
+  font-family: var(--serif);
+  font-weight: 470;
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.principles p {
+  color: var(--ink-2);
+  max-width: 60ch;
+}
+.toolbox {
+  margin-top: 56px;
+}
+.toolbox dl {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 40px;
+}
+.toolbox dt {
+  font-weight: 600;
+}
+.toolbox dd {
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 0.98rem;
+}
+@media (max-width: 899px) {
+  .principles li {
+    grid-template-columns: 1fr;
+    padding: 24px 0;
+  }
+  .principles .num {
+    padding-top: 0;
+  }
+  .toolbox dl {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- path ---------- */
+.path-list {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+.path-list li {
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+  gap: 6px 40px;
+  padding: 26px 0;
+  border-top: 1px solid var(--rule);
+}
+.path-list li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.path-list .when {
+  padding-top: 0.45em;
+}
+.path-list h3 {
+  font-family: var(--serif);
+  font-weight: 480;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+.path-list .org {
+  margin-top: 2px;
+  font-weight: 500;
+}
+.path-list .org span {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+.path-list .sum {
+  margin-top: 10px;
+  color: var(--ink-2);
+  max-width: 68ch;
+}
+@media (max-width: 759px) {
+  .path-list li {
+    grid-template-columns: 1fr;
+  }
+  .path-list .when {
+    padding-top: 0;
+  }
+}
+
+/* ---------- project ---------- */
+.project {
+  margin-top: clamp(40px, 6vw, 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px 64px;
+  padding: 36px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+.project h3 {
+  font-family: var(--serif);
+  font-weight: 470;
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.status {
+  font: 400 0.76rem/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border: 1px dashed var(--ink-3);
+  border-radius: 999px;
+  color: var(--ink-2);
+}
+.project .line {
+  margin-top: 12px;
+  font-size: 1.14rem;
+}
+.project .body {
+  margin-top: 12px;
+  color: var(--ink-2);
+}
+.project .stack {
+  margin-top: 20px;
+}
+.steps {
+  position: relative;
+  padding-left: 28px;
+  align-self: center;
+}
+.steps::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  bottom: 14px;
+  width: 2px;
+  background: var(--water);
+  border-radius: 2px;
+}
+.steps li {
+  position: relative;
+  padding: 8px 0;
+}
+.steps li::before {
+  content: '';
+  position: absolute;
+  left: -28px;
+  top: 16px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--sky-3);
+  border: 2px solid var(--water);
+}
+.steps b {
+  display: block;
+  font-weight: 600;
+}
+.steps span {
+  color: var(--ink-2);
+  font-size: 0.98rem;
+}
+@media (max-width: 899px) {
+  .project {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- closing ---------- */
+.closing {
+  padding-bottom: clamp(150px, 20vw, 250px);
+}
+.closing-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 40px 72px;
+  align-items: start;
+}
+.closing .statement {
+  font-family: var(--serif);
+  font-weight: 440;
+  font-size: clamp(2.1rem, 4.6vw, 3.8rem);
+  line-height: 1.06;
+  letter-spacing: -0.026em;
+  text-wrap: balance;
+}
+.closing .body {
+  margin-top: 22px;
+  font-size: 1.14rem;
+  color: var(--ink-2);
+  max-width: 52ch;
+}
+.contact {
+  border-top: 1px solid var(--ink);
+}
+.contact h3 {
+  padding: 14px 0 6px;
+}
+.contact dl > div {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.contact dd {
+  margin-top: 2px;
+  font-size: 1.08rem;
+  overflow-wrap: anywhere;
+}
+.contact dd a {
+  color: var(--ink);
+  text-decoration-color: var(--water);
+  text-decoration-thickness: 2px;
+}
+.contact dd a:hover {
+  color: var(--water);
+}
+.photo {
+  margin-top: 24px;
+  width: min(220px, 60%);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+@media (max-width: 899px) {
+  .closing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The last horizon. The river line arrives here and runs out flat across the page. */
+.horizon {
+  position: relative;
+  height: 0;
+  z-index: 1;
+}
+.horizon svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.ground {
+  position: relative;
+  z-index: 2;
+  background: var(--ground);
+  color: var(--on-ground);
+}
+.ground .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 40px;
+  padding-bottom: 44px;
+  font-size: 0.93rem;
+}
+.ground p {
+  max-width: 62ch;
+  color: var(--on-ground-2);
+}
+.ground a {
+  color: var(--on-ground);
+}
+.ground :focus-visible {
+  outline-color: var(--on-ground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .sun {
+    transform: none;
+  }
+}
+
+@media print {
+  .draws .f-line,
+  .draws .f-thin {
+    stroke-dashoffset: 0 !important;
+  }
+  .draws .f-late {
+    opacity: 1 !important;
+  }
+  .top,
+  .river,
+  .scene {
+    display: none;
+  }
+}
+
+/* ---------- projects and tools ---------- */
+.proj-groups {
+  margin-top: clamp(40px, 6vw, 64px);
+  display: grid;
+  gap: 40px;
+}
+.proj-group > .label {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.proj-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 28px 40px;
+  margin-top: 20px;
+}
+.proj h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-weight: 600;
+  font-size: 1.06rem;
+  line-height: 1.3;
+}
+.proj h4 a {
+  color: inherit;
+}
+.proj-status {
+  font: 400 0.7rem/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.proj p {
+  margin-top: 6px;
+  color: var(--ink-2);
+  max-width: 52ch;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin-top: 8px;
+  font: 400 0.78rem/1.5 var(--mono);
+  color: var(--ink-3);
+}
+.tools li:not(:last-child)::after {
+  content: '·';
+  padding-inline: 7px;
+}
+.projects-block {
+  padding-block: 48px 0;
+}

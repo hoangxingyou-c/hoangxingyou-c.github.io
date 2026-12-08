@@ -1,0 +1,81 @@
+/* Fonts are bundled from npm packages (latin subset only). Nothing is fetched from a third party. */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 700;
+  src: url('@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: light dark;
+
+  --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Ink */
+  --ink: light-dark(#13202d, #e8edf2);
+  --ink-2: light-dark(#3a4856, #b9c5d0);
+  --ink-3: light-dark(#52606d, #9aa9b6);
+  --rule: light-dark(rgb(19 32 45 / 0.16), rgb(232 237 242 / 0.17));
+  --rule-soft: light-dark(rgb(19 32 45 / 0.08), rgb(232 237 242 / 0.08));
+
+  /* The river: the one accent. Also used for links. */
+  --water: light-dark(#1a5791, #8bbcec);
+  --river-far: light-dark(#f6fafb, #b7d8f6);
+  --water-bed: light-dark(rgb(26 87 145 / 0.2), rgb(139 188 236 / 0.22));
+  --sun: light-dark(#dd8f27, #f1b45c);
+  --sun-glow: light-dark(rgb(240 170 80 / 0.55), rgb(241 160 92 / 0.34));
+
+  /* The sky, from first light at the top of the page to dusk at the bottom. */
+  --sky-top: light-dark(#eef1f0, #0c1625);
+  --dawn: light-dark(#f8e3c8, #33293a);
+  --sky-1: light-dark(#f7f0e5, #101b2b);
+  --sky-2: light-dark(#f1f3f1, #0c1624);
+  --sky-3: light-dark(#e9f0f5, #0b1522);
+  --sky-4: light-dark(#f1eee9, #111a2c);
+  --dusk: light-dark(#f4d9c2, #3a2a38);
+
+  /* The land, far to near. */
+  --land-1: light-dark(#cfd6d6, #25364c);
+  --land-2: light-dark(#abbbb4, #1d2d41);
+  --land-3: light-dark(#809689, #162536);
+  --land-4: light-dark(#5a7165, #111e2e);
+  --ground: light-dark(#33463c, #0a131d);
+  --on-ground: light-dark(#f4efe7, #dfe6ec);
+  --on-ground-2: light-dark(#d5ddd3, #a9b6c2);
+
+  --rail: 30px; /* river position inside the wrap; matches railX() in geometry.ts */
+  --gutter: 104px;
+  --pad: 32px;
+  --max: 1200px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@media (max-width: 759px) {
+  :root {
+    --gutter: 46px;
+    --pad: 16px;
+  }
+}

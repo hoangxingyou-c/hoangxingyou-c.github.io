@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Source for public/og.png (1200 x 630). Rebuild with: pnpm og -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face { font-family: 'Fraunces'; font-weight: 100 900; src: url('../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2') format('woff2-variations'); }
+      @font-face { font-family: 'IBM Plex Mono'; src: url('../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
+      html, body { margin: 0; }
+      body { width: 1200px; height: 630px; overflow: hidden; position: relative; background: linear-gradient(#eef1f0, #f8e3c8 62%, #f7f0e5); color: #13202d; }
+      p { margin: 0; position: absolute; left: 84px; }
+      .k { top: 78px; font: 400 21px 'IBM Plex Mono'; letter-spacing: 0.09em; text-transform: uppercase; color: #3a4856; }
+      .d { top: 128px; font: 430 78px/1.05 'Fraunces'; letter-spacing: -0.028em; }
+      .d span { display: block; color: #1a5791; }
+      svg { position: absolute; left: 0; bottom: 0; overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <p class="k">Charles Hoang / AI-first software engineer</p>
+    <p class="d">I ship products end to end.<span>Every feature starts AI-first.</span></p>
+    <svg width="1200" height="270" viewBox="0 0 1200 270">
+      <defs>
+        <radialGradient id="g"><stop offset="0" stop-color="#f0aa50" stop-opacity=".6" /><stop offset="1" stop-color="#f0aa50" stop-opacity="0" /></radialGradient>
+        <linearGradient id="n" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5a7165" /><stop offset="1" stop-color="#465a4f" /></linearGradient>
+      </defs>
+      <ellipse cx="930" cy="74" rx="420" ry="210" fill="url(#g)" />
+      <circle cx="930" cy="72" r="26" fill="#dd8f27" />
+      <g fill="#cfd6d6">
+        <path d="M210 76v-9h6v-5h7v8h5v-14h8v10h6v-20h9v26h6v-12h7v16Z" />
+        <ellipse cx="70" cy="76" rx="38" ry="5" /><ellipse cx="560" cy="76" rx="44" ry="5" /><ellipse cx="1120" cy="76" rx="40" ry="5" />
+        <rect y="76" width="1200" height="194" />
+      </g>
+      <path d="M0 112q150-8 300 0t300-2q60 12 120 0t240 2t240-4V270H0Z" fill="#abbbb4" />
+      <g stroke="#5a7165" fill="none" stroke-width="1.5"><path d="M420 128H760M420 134H760" /><path d="M450 134V178M495 134V178M540 134V178M585 134V178M630 134V178M675 134V178M720 134V178" stroke-width="2.4" /></g>
+      <path d="M0 152q160-10 320 0q140 18 280 22q160-6 300-22t300-2V270H0Z" fill="#809689" />
+      <path d="M0 204q130-10 260 4q110 16 220 12q200-22 400-14t320-6V270H0Z" fill="url(#n)" />
+      <path d="M678 77C640 92 700 104 720 126C736 150 640 160 560 172C420 190 250 214 84 270" fill="none" stroke="#f6fafb" stroke-width="3.5" stroke-linecap="round" />
+    </svg>
+  </body>
+</html>
