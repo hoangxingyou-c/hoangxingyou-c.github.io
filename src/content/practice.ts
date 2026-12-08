@@ -5,8 +5,8 @@ export const practice = {
   lede: 'Two habits explain most of the results above: AI goes first, and I own what I ship.',
   principles: [
     {
-      title: 'AI writes the first draft. I do the checking.',
-      body: 'Nearly all of my code, 90% or more by my own estimate, starts as an AI draft that I then check. I think engineer time is better spent checking the result than typing the first version. Most engineers I have worked with disagree.',
+      title: 'Agents do the building. I design how they work.',
+      body: 'I build with AI agents across development, testing, integration and documentation. Each one works from skills and designs I write, which live in the repository and are reviewed like code. That setup took building a new entity, from the data layer to the UI, from about 3 weeks to 3 days.',
     },
     {
       title: 'Repeated work becomes a reusable skill.',
