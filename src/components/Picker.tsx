@@ -2,7 +2,7 @@ import { look, motion, version, variantHref, type Look, type Motion, type Versio
 
 // Review-only switcher, shown when the URL has ?pick=1.
 const options: { label: string; v: Version; look: Look; motion?: Motion }[] = [
-  { label: 'Default', v: 'full', look: 'default' },
+  { label: 'Full', v: 'full', look: 'default' },
   { label: 'Short', v: 'short', look: 'default' },
   { label: 'Short + motion', v: 'short', look: 'default', motion: 'subtle' },
   { label: 'Work first', v: 'work-first', look: 'default' },
@@ -10,7 +10,7 @@ const options: { label: string; v: Version; look: Look; motion?: Motion }[] = [
   { label: 'Cases', v: 'cases', look: 'default' },
   { label: 'Story', v: 'story', look: 'default' },
   { label: 'Gallery', v: 'gallery', look: 'default' },
-  { label: 'Studio', v: 'studio', look: 'default' },
+  { label: 'Studio (front page)', v: 'studio', look: 'default' },
   { label: 'Paper', v: 'full', look: 'paper' },
   { label: 'Terminal', v: 'full', look: 'terminal' },
 ];

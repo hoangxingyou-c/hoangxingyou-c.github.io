@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'review-shots', 'variants');
 const base = 'http://127.0.0.1:4340/';
 const variants = [
-  ['default', '', 'Default (detailed)', 'Full hero, landscape and river, every case study with its figure, the path, projects and tools.', 'existing'],
+  ['default', 'v=full', 'Full (detailed)', 'Full hero, landscape and river, every case study with its figure, the path, projects and tools.', 'existing'],
   ['short', 'v=short', 'Short', 'Hero stats, one line per case study, projects and tools, contact links. No figures.', 'existing'],
   ['short-motion', 'v=short&motion=subtle', 'Short with subtle motion', 'The short page; sections fade in on entry and links have hover states. Still with reduced motion.', 'new'],
   ['work-first', 'v=work-first', 'Work first', 'Hero cut to a small band; the first case study shows in the first screen.', 'existing'],

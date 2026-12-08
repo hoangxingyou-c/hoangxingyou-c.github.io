@@ -43,7 +43,7 @@ export interface Project {
   stack: string[];
 }
 
-/** One entry in "Projects and tools". Every entry names the folder or document it was written from. */
+/** One entry in "Projects and tools". */
 export interface ProjectEntry {
   id: string;
   name: string;

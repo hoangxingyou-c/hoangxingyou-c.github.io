@@ -71,8 +71,8 @@ export function Cases() {
             </section>
             <section>
               <h3 className="label">What I did</h3>
-              {c.did.map((d) => (
-                <p key={d.slice(0, 40)}>{d}</p>
+              {c.did.map((d, i) => (
+                <p key={i}>{d}</p>
               ))}
             </section>
             <section className="case-result">

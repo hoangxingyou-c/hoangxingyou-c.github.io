@@ -1,4 +1,4 @@
-// Review switches read from the URL. With no parameters the page is the default, detailed version.
+// Review switches read from the URL. With no parameters the page is the default layout (defaultVersion below).
 //   ?v=short          hero stats, one line per case study, projects, contact links
 //   ?v=short&motion=subtle  the same, with a fade on section entry and hover states (off with reduced motion)
 //   ?v=work-first     case studies first, the hero reduced to a small band
@@ -15,12 +15,17 @@ export type Version = 'full' | 'short' | 'work-first' | 'card' | 'cases' | 'stor
 export type Look = 'default' | 'paper' | 'terminal';
 export type Motion = 'none' | 'subtle';
 
-const versions: Version[] = ['short', 'work-first', 'card', 'cases', 'story', 'gallery', 'studio'];
+const versions: Version[] = ['full', 'short', 'work-first', 'card', 'cases', 'story', 'gallery', 'studio'];
+
+/** The layout shown when the address names none. */
+export const defaultVersion: Version = 'studio';
 const params = new URLSearchParams(window.location.search);
 const v = params.get('v') as Version | null;
 const l = params.get('look');
 
-export const version: Version = v && versions.includes(v) ? v : 'full';
+// The paper and terminal looks were drawn for the full layout, so a look with no layout named opens that one.
+const unnamed: Version = l === 'paper' || l === 'terminal' ? 'full' : defaultVersion;
+export const version: Version = v && versions.includes(v) ? v : unnamed;
 export const look: Look = l === 'paper' || l === 'terminal' ? l : 'default';
 export const motion: Motion = params.get('motion') === 'subtle' ? 'subtle' : 'none';
 export const pick = params.get('pick') === '1';
@@ -32,7 +37,7 @@ export function variantHref(next: { v?: Version; look?: Look; motion?: Motion; h
   const nv = next.v ?? version;
   const nl = next.look ?? look;
   const nm = next.motion ?? (next.v ? 'none' : motion);
-  if (nv !== 'full' || next.hash) p.set('v', nv);
+  if (nv !== defaultVersion || nl !== 'default' || next.hash) p.set('v', nv);
   if (nm === 'subtle') p.set('motion', 'subtle');
   if (nl !== 'default') p.set('look', nl);
   if (pick) p.set('pick', '1');

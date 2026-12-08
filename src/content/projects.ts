@@ -80,7 +80,6 @@ export const allProjects: ProjectEntry[] = [
     line: 'A portfolio with no trackers and no third-party requests, in light and dark, that stays still for people who turn motion off.',
     tools: ['React', 'TypeScript', 'Vite', 'CSS', 'SVG'],
   },
-  // Source: resume-job-toolkit/scripts/browser-sweep/companies.mjs (header) and scripts/companies_page.py (docstring).
   {
     id: 'careers-check',
     name: 'Careers check page',
@@ -90,7 +89,6 @@ export const allProjects: ProjectEntry[] = [
     line: 'Visits the careers page of each local company, notes any software roles listed there and puts the results in one searchable page that keeps your notes in your own browser.',
     tools: ['Node.js', 'Playwright', 'Python', 'HTML', 'JavaScript'],
   },
-  // Source: resume-job-toolkit/scripts/build_from_bank.py (docstring) and resume-job-toolkit/resume-web/package.json.
   {
     id: 'resume-builder',
     name: 'Resume builder',
@@ -109,7 +107,6 @@ export const allProjects: ProjectEntry[] = [
     line: 'Gives a family health clinic ten printable emergency exit signs, with versions for wheelchair users, parents with children and people who walk with a cane.',
     tools: ['SVG', 'ISO 7010 sign conventions'],
   },
-  // Source: Grind75/README.md and Grind75/PATTERN_RECOGNITION_GUIDE.md.
   {
     id: 'grind-75',
     name: 'Grind 75',

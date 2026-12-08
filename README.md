@@ -15,15 +15,15 @@ pnpm contrast   # checks every text colour against its background (4.5 to 1 or b
 
 The same content is laid out in several ways, chosen in the address:
 
-- `?v=` picks the layout: `full`, `short`, `work-first`, `card`, `cases`, `story`, `gallery`, `studio`
-- `?look=` picks the look: `paper`, `terminal`
+- `?v=` picks the layout: `studio` (the front page), `full`, `short`, `work-first`, `card`, `cases`, `story`, `gallery`
+- `?look=` picks a look for the full layout: `paper`, `terminal`
 - `?pick=1` shows a switcher for all of them
 
 ## Where things live
 
 - `src/site.config.ts`: name, contact details and the resume file
 - `src/content/`: all the words on the page, one file per section
-- `src/components/` and `src/styles/`: one component and one stylesheet per layout
+- `src/components/`: one component per layout; styles are in `src/styles/`
 - `scripts/contrast.mjs`: the colour contrast check
 
 ## Publishing
