@@ -4,7 +4,7 @@ export const hero = {
   eyebrow: 'AI-first software engineer',
   statement: ['I ship products end to end.', 'Every feature starts AI-first.'],
   lede:
-    'Software Engineer II at Microsoft Advertising, with 7 years of end-to-end work: React and TypeScript front ends, C# and .NET back ends, and the CI/CD pipelines and build tooling around them. I work remotely from Edmonton, Alberta.',
+    'Software Engineer II at Microsoft Advertising, with 7 years of end-to-end work: React and TypeScript front ends, C# and .NET back ends, and the CI/CD pipelines and build tooling around them.',
   proofs: [
     {
       value: '2 to 3 hours a day',
