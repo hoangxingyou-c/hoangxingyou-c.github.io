@@ -8,7 +8,7 @@ import { useFrame, useReveal } from '../lib/hooks';
 import { variantHref } from '../lib/variant';
 import { ProjectGroups } from './Projects';
 import { ContactLinks } from './Contact';
-import { projectsIntro } from '../content/projects';
+import { projectsIntro, showProjects } from '../content/projects';
 
 // ?v=story: a scroll story. Each chapter fills a screen and reveals as it arrives; a bar at the top shows
 // how far through the reader is. CSS transitions and one scroll listener, no animation library.
@@ -63,6 +63,7 @@ export function Story() {
             </ol>
           </div>
         </section>
+        {showProjects && (
         <section className="chapter chapter-wide reveal" aria-labelledby="proj-h">
           <div className="wrap">
             <p className="label">{projectsIntro.heading}</p>
@@ -70,6 +71,7 @@ export function Story() {
             <ProjectGroups />
           </div>
         </section>
+        )}
         <section className="chapter reveal" id="contact" aria-labelledby="contact-h">
           <div className="wrap">
             <p className="label">{closing.contactHeading}</p>

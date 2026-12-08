@@ -1,4 +1,5 @@
 // Review switches read from the URL. With no parameters the page is the default layout (defaultVersion below).
+//   ?v=full           the original detailed layout: hero, case studies, approach, path, contact
 //   ?v=short          hero stats, one line per case study, projects, contact links
 //   ?v=short&motion=subtle  the same, with a fade on section entry and hover states (off with reduced motion)
 //   ?v=work-first     case studies first, the hero reduced to a small band
@@ -18,7 +19,7 @@ export type Motion = 'none' | 'subtle';
 const versions: Version[] = ['full', 'short', 'work-first', 'card', 'cases', 'story', 'gallery', 'studio'];
 
 /** The layout shown when the address names none. */
-export const defaultVersion: Version = 'studio';
+export const defaultVersion: Version = 'full';
 const params = new URLSearchParams(window.location.search);
 const v = params.get('v') as Version | null;
 const l = params.get('look');

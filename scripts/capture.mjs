@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const url = process.argv[2] || 'http://127.0.0.1:4340/';
+const url = process.argv[2] || 'http://127.0.0.1:4340/?v=full';
 const only = process.argv[3] || '';
 const out = join(dirname(fileURLToPath(import.meta.url)), '..', 'review-shots');
 mkdirSync(out, { recursive: true });

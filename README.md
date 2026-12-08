@@ -15,7 +15,7 @@ pnpm contrast   # checks every text colour against its background (4.5 to 1 or b
 
 The same content is laid out in several ways, chosen in the address:
 
-- `?v=` picks the layout: `studio` (the front page), `full`, `short`, `work-first`, `card`, `cases`, `story`, `gallery`
+- `?v=` picks the layout: `full` (the front page), `short`, `work-first`, `card`, `cases`, `story`, `gallery`, `studio`
 - `?look=` picks a look for the full layout: `paper`, `terminal`
 - `?pick=1` shows a switcher for all of them
 

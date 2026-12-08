@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState } from 'react';
+import { showProjects } from '../content/projects';
 import { closing } from '../content/closing';
 import { asset, site } from '../site.config';
 import { rng } from '../lib/geometry';
@@ -8,7 +9,7 @@ export function Closing() {
     <section className="section closing" id="contact" aria-labelledby="next-h">
       <div className="wrap">
         <p className="label" data-station="next">
-          05 / {closing.heading}
+          {showProjects ? '05' : '04'} / {closing.heading}
         </p>
         <div className="closing-grid">
           <div>
@@ -41,10 +42,6 @@ export function Closing() {
                     {site.name}
                   </a>
                 </dd>
-              </div>
-              <div>
-                <dt className="label">Based in</dt>
-                <dd>{site.location}</dd>
               </div>
             </dl>
             {/* OPTIONAL PHOTO SLOT: renders only when site.photo is set in src/site.config.ts. */}

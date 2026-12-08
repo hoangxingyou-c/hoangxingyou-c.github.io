@@ -3,6 +3,9 @@ import type { ProjectEntry } from './types';
 // "Projects and tools": work projects, plus personal apps that are on GitHub and Offerpath (his choice, 2026-11-27).
 // No links: every repository is private.
 
+/** Off for now (Charles, 2026-12-08): hides the "Projects and tools" section on the layouts that carry it as one section among others. */
+export const showProjects = false;
+
 export const projectsIntro = {
   heading: 'Projects and tools',
   lede: 'What I have built and am building, and the tools each one runs on.',

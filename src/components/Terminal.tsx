@@ -2,14 +2,14 @@ import { hero } from '../content/hero';
 import { stories } from '../content/stories';
 import { path } from '../content/path';
 import { closing } from '../content/closing';
-import { projects, projectsIntro } from '../content/projects';
+import { projects, projectsIntro, showProjects } from '../content/projects';
 import { site } from '../site.config';
 
 // ?look=terminal: the whole site as plain text in monospace. Navigation is a list of commands that jump to
 // each section. Real headings and lists underneath, so screen readers get the same structure as any page.
 const commands = [
   { cmd: 'cat work.txt', href: '#t-work' },
-  { cmd: 'ls projects/', href: '#t-projects' },
+  ...(showProjects ? [{ cmd: 'ls projects/', href: '#t-projects' }] : []),
   { cmd: 'cat path.txt', href: '#t-path' },
   { cmd: 'contact', href: '#t-contact' },
 ];
@@ -80,6 +80,7 @@ export function Terminal() {
             </article>
           ))}
         </section>
+        {showProjects && (
         <section id="t-projects" aria-labelledby="t-projects-h">
           <h2 id="t-projects-h">
             <Prompt cmd="ls projects/" />
@@ -97,6 +98,7 @@ export function Terminal() {
             ))}
           </ul>
         </section>
+        )}
         <section id="t-path" aria-labelledby="t-path-h">
           <h2 id="t-path-h">
             <Prompt cmd="cat path.txt" />

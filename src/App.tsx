@@ -4,6 +4,7 @@ import { River } from './components/River';
 import { Stories } from './components/Stories';
 import { Practice } from './components/Practice';
 import { PathSection, ProjectSection } from './components/PathSection';
+import { showProjects } from './content/projects';
 import { Closing, Ground, Horizon } from './components/Closing';
 import { Short } from './components/Short';
 import { Picker } from './components/Picker';
@@ -20,8 +21,8 @@ const stations = [
   { id: 'work', label: '01' },
   { id: 'practice', label: '02' },
   { id: 'path', label: '03' },
-  { id: 'now', label: '04' },
-  { id: 'next', label: '05' },
+  ...(showProjects ? [{ id: 'now', label: '04' }] : []),
+  { id: 'next', label: showProjects ? '05' : '04' },
 ];
 
 // In the short version the section links lead to the full page.
@@ -34,7 +35,7 @@ const shortLinks = [
 
 const casesLinks = [
   { href: '#triage-agent', label: 'Case studies' },
-  { href: '#projects', label: 'Projects' },
+  ...(showProjects ? [{ href: '#projects', label: 'Projects' }] : []),
   { href: '#contact', label: 'Contact' },
 ];
 
@@ -103,7 +104,7 @@ export function App() {
           <Stories />
           <Practice />
           <PathSection />
-          <ProjectSection />
+          {showProjects && <ProjectSection />}
           <Closing />
         </main>
         <River stations={stations} />

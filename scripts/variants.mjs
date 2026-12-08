@@ -1,6 +1,6 @@
 // Screenshots of the page variants into review-shots/variants/. Same Chrome DevTools approach as capture.mjs.
 // Usage: node scripts/variants.mjs [width] [name=query ...]
-//   e.g. node scripts/variants.mjs 1024 default= short=v=short paper=look=paper
+//   e.g. node scripts/variants.mjs 1024 default=v=full short=v=short paper=look=paper
 //   OUT=<folder> writes there instead of review-shots/variants/.
 // Writes <width>-<name>-top.png (first screen) and <width>-<name>-full.png, prints height, overflow and page errors.
 import { spawn } from 'node:child_process';
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const base = process.env.BASE || 'http://127.0.0.1:4340/';
 const width = Number(process.argv[2] || 1024);
 const height = width < 500 ? 844 : width >= 1440 ? 900 : 768;
-const specs = (process.argv.slice(3).length ? process.argv.slice(3) : ['default=', 'short=v=short', 'short-motion=v=short&motion=subtle', 'work-first=v=work-first', 'card=v=card', 'cases=v=cases', 'story=v=story', 'paper=look=paper', 'terminal=look=terminal']).map((s) => {
+const specs = (process.argv.slice(3).length ? process.argv.slice(3) : ['default=v=full', 'short=v=short', 'short-motion=v=short&motion=subtle', 'work-first=v=work-first', 'card=v=card', 'cases=v=cases', 'story=v=story', 'paper=look=paper', 'terminal=look=terminal']).map((s) => {
   const i = s.indexOf('=');
   return { name: s.slice(0, i), query: s.slice(i + 1) };
 });

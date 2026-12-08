@@ -1,4 +1,4 @@
-import { projects, projectsIntro } from '../content/projects';
+import { projects, projectsIntro, showProjects } from '../content/projects';
 import type { ProjectEntry } from '../content/types';
 
 /** One project: name, status, the line on what it does for people, and its tools as a compact list. */
@@ -47,6 +47,7 @@ export function ProjectGroups({ skip = [] }: { skip?: string[] }) {
 
 /** The section on its own, for the variants that do not use the full page's numbered sections. */
 export function ProjectsBlock({ className = '' }: { className?: string }) {
+  if (!showProjects) return null;
   return (
     <section className={`wrap projects-block ${className}`} id="projects" aria-labelledby="projects-h">
       <h2 id="projects-h" className="label">

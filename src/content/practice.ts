@@ -6,7 +6,7 @@ export const practice = {
   principles: [
     {
       title: 'Agents do the building. I design how they work.',
-      body: 'I build with AI agents across development, testing, integration and documentation. Each one works from skills and designs I write, which live in the repository and are reviewed like code. That setup took building a new entity, from the data layer to the UI, from about 3 weeks to 3 days.',
+      body: 'I build with AI agents across development, testing, integration and documentation. They work from skills and designs I write. The skills live in the repository and are reviewed like code. That setup took building a new entity, from the data layer to the UI, from about 3 weeks to 3 days.',
     },
     {
       title: 'Repeated work becomes a reusable skill.',

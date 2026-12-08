@@ -25,7 +25,7 @@ export function Hero({ compact = false }: { compact?: boolean }) {
           <span>{hero.eyebrow}</span>
         </h1>
         {compact ? (
-          <p className="lede">{hero.lede.split('. ')[0]}.</p>
+          <p className="lede">{hero.lede.split('. ')[0].replace(/\.$/, '')}.</p>
         ) : (
           <>
         <p className="display">

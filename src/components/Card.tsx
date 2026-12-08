@@ -1,6 +1,6 @@
 import { hero } from '../content/hero';
 import { stories } from '../content/stories';
-import { projects } from '../content/projects';
+import { projects, showProjects } from '../content/projects';
 import { site } from '../site.config';
 import { variantHref } from '../lib/variant';
 import { ContactLinks } from './Contact';
@@ -34,6 +34,7 @@ export function Card() {
           ))}
         </ol>
       </section>
+      {showProjects && (
       <p className="card-projects">
         <span className="label">Also built</span>{' '}
         <a href={variantHref({ v: 'full', hash: '#now' })}>
@@ -43,6 +44,7 @@ export function Card() {
             .join(', ')}
         </a>
       </p>
+      )}
       <footer className="card-contact">
         <ContactLinks />
       </footer>
