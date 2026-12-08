@@ -1,0 +1,10 @@
+// Cloudflare Workers, static assets only: serves the built site in dist/. No server code runs.
+// The name must match the Worker's name in the Cloudflare dashboard, or the build there fails.
+{
+  "name": "charles-hoang",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

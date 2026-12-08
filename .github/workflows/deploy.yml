@@ -23,9 +23,8 @@ jobs:
       VITE_SITE_URL: https://hoangxingyou-c.github.io
     steps:
       - uses: actions/checkout@v7
+      # pnpm version comes from "packageManager" in package.json
       - uses: pnpm/action-setup@v6
-        with:
-          version: 9.15.9
       - uses: actions/setup-node@v7
         with:
           node-version: 26

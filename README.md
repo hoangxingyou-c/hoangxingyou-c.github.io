@@ -29,3 +29,5 @@ The same content is laid out in several ways, chosen in the address:
 ## Publishing
 
 Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes `dist` to GitHub Pages.
+
+`wrangler.jsonc` describes the same static build for Cloudflare Workers: build with `pnpm build`, deploy with `npx wrangler deploy`. Nothing in it runs on a server; it only serves the files in `dist`.

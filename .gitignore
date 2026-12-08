@@ -9,3 +9,6 @@ src/content/projects.private.ts
 
 # internal review notes and source notes, local only (added 2026-12-08)
 docs/
+
+# Cloudflare wrangler local state
+.wrangler
