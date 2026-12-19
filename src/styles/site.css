@@ -94,7 +94,6 @@ svg text {
   font-family: var(--mono);
   font-size: 0.78rem;
   letter-spacing: 0.09em;
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 
@@ -221,7 +220,6 @@ svg text {
 .hero h1 {
   font: 400 0.78rem/1.4 var(--mono);
   letter-spacing: 0.09em;
-  text-transform: uppercase;
   color: var(--ink-2);
 }
 .hero h1 b {
@@ -550,7 +548,6 @@ main > section {
   font-family: var(--mono);
   font-size: 11.5px;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   fill: var(--ink-3);
 }
 .t-n {
@@ -737,7 +734,6 @@ main > section {
 .status {
   font: 400 0.76rem/1 var(--mono);
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   padding: 6px 10px;
   border: 1px dashed var(--ink-3);
   border-radius: 999px;
@@ -961,7 +957,6 @@ main > section {
 .proj-status {
   font: 400 0.7rem/1 var(--mono);
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 .proj p {

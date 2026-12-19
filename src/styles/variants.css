@@ -293,7 +293,8 @@
   margin-inline: auto;
   padding: clamp(24px, 6vh, 64px) var(--gutter);
   display: grid;
-  grid-template-rows: auto 1fr auto auto;
+  grid-template-rows: auto 1fr;
+  grid-auto-rows: auto;
   gap: clamp(16px, 4vh, 40px);
   overflow: hidden;
 }
