@@ -42,17 +42,17 @@ export const figureText = {
   launch: {
     sources: ['Desktop', 'Web', 'API'],
     join: 'Delivered on schedule',
-    pilot: 'pilot',
+    pilot: 'Pilot',
     all: 'All users',
     watch: ['usage watched with', 'the product manager'],
   },
   lifecycle: {
     phases: [
       { when: '2022 to 2023', name: 'Build', sub: ['React Native client,', 'C# back end'] },
-      { when: 'on-call owner', name: 'Operate', sub: ['server availability above 99%,', 'login above 95%'] },
+      { when: 'On-call owner', name: 'Operate', sub: ['server availability above 99%,', 'login above 95%'] },
       { when: '2025 to 2026', name: 'Retire', sub: ['99% of users moved,', 'fewer than 5 complaints'] },
     ],
-    web: 'existing web app',
+    web: 'Existing web app',
   },
 };
 
