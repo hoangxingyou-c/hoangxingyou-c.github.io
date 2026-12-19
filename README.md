@@ -1,6 +1,6 @@
 # Charles Hoang: personal site
 
-The source of [hoangxingyou-c.github.io](https://hoangxingyou-c.github.io), a one-page site about my work as a software engineer. Built with Vite, React and TypeScript, with plain CSS and no UI library.
+The source of [charles.hoangxing.com](https://charles.hoangxing.com), a one-page site about my work as a software engineer. Built with Vite, React and TypeScript, with plain CSS and no UI library.
 
 ## Run it
 
