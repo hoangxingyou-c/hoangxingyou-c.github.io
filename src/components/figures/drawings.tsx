@@ -5,7 +5,7 @@ import { Arrow, Line, T, type Drawing } from './Figure';
 // The words inside the drawings. Kept together so they can be checked against the fact sheet in one place.
 export const figureText = {
   agent: {
-    via: 'through MCP servers',
+    via: 'Through MCP servers',
     telemetry: 'Telemetry tools',
     database: 'Database tools',
     agent: 'Agent',
@@ -16,8 +16,8 @@ export const figureText = {
     verifySub: ['against raw telemetry', 'and database records'],
     report: 'Readiness report',
     reportSub: ['known failures matched,', 'no duplicate work items'],
-    feedback: 'each miss refines the prompt',
-    raw: 'raw records',
+    feedback: 'Each miss refines the prompt',
+    raw: 'Raw records',
   },
   strata: {
     layers: [
@@ -26,8 +26,8 @@ export const figureText = {
       { name: 'Back end', tech: 'C#' },
       { name: 'Data layer', tech: '' },
     ],
-    pass: 'one pass of the agent skills',
-    outHead: 'generated at every layer',
+    pass: 'One pass of the agent skills',
+    outHead: 'Generated at every layer',
     out: ['Production code', 'Test code', 'Edge cases'],
   },
   confluence: {
@@ -210,9 +210,9 @@ function confluence(w: number, narrow: boolean): Drawing {
           <T x={mx - 20} y={yj + 30} c="t-n" lines={t.join} anchor="end" />
           <T x={mx - 20} y={yj + 50} c="t-s" lines={t.joinSub} anchor="end" />
           <g className="f-late">
-            <T x={0} y={420} c="t-k" lines="before" />
+            <T x={0} y={420} c="t-k" lines="Before" />
             <T x={0} y={442} c="t-s" lines={t.before} lh={19} />
-            <T x={100} y={420} c="t-k" lines="after" />
+            <T x={100} y={420} c="t-k" lines="After" />
             <T x={100} y={442} c="t-s" lines={t.after} lh={19} />
           </g>
         </>
@@ -243,9 +243,9 @@ function confluence(w: number, narrow: boolean): Drawing {
         <T x={xj} y={24} c="t-n" lines={t.join} anchor="middle" />
         <T x={xj} y={44} c="t-s" lines={t.joinSub} anchor="middle" />
         <g className="f-late">
-          <T x={bx} y={190} c="t-k" lines="before" />
+          <T x={bx} y={190} c="t-k" lines="Before" />
           <T x={bx} y={216} c="t-s" lines={t.before} lh={22} />
-          <T x={ax} y={190} c="t-k" lines="after" />
+          <T x={ax} y={190} c="t-k" lines="After" />
           <T x={ax} y={216} c="t-s" lines={t.after} lh={22} />
           <line className="f-rule" x1={bx} x2={Math.min(w, ax + 150)} y1={198} y2={198} />
         </g>
